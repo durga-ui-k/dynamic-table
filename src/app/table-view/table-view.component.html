@@ -1,0 +1,51 @@
+<div class="container">
+    <h1>Dynamic Data Table</h1>
+    <table>
+      <thead>
+        <tr>
+          <!-- Generate a header for each data key -->
+          <th *ngFor="let header of headers">{{ header }}</th>
+          <!-- Add a static header for the Actions column -->
+          <th>Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        <!-- Loop through each data item (row) -->
+        <tr *ngFor="let item of data; let i = index" 
+            (click)="viewDetails(item, i)"
+            [class.is-editing]="editingRowIndex === i">
+          
+          <!-- Loop through each key in the data item (cell) -->
+          <td *ngFor="let key of headers">
+            <!-- If the row is not being edited OR the key is 'id', show plain text -->
+            <span *ngIf="editingRowIndex !== i || key === 'id'">
+              {{ item[key] }}
+            </span>
+            <!-- If the row IS being edited AND the key is not 'id', show an input field -->
+            <input
+              *ngIf="editingRowIndex === i && key !== 'id'"
+              [(ngModel)]="item[key]"
+              (click)="$event.stopPropagation()" 
+              (keyup.enter)="saveEditing(i)"
+              (keyup.escape)="cancelEditing(i)"
+              class="edit-input"
+            />
+          </td>
+  
+          <!-- Actions Column Cell -->
+          <td class="actions-cell">
+            <!-- Show Edit Icon if not in edit mode -->
+            <ng-container *ngIf="editingRowIndex !== i">
+              <span class="icon" title="Edit" (click)="$event.stopPropagation(); startEditing(i)">Edit</span>
+            </ng-container>
+  
+            <!-- Show Save and Cancel Icons if in edit mode -->
+            <ng-container *ngIf="editingRowIndex === i">
+              <span class="icon" title="Save" (click)="$event.stopPropagation(); saveEditing(i)">Save</span>
+              <span class="icon" title="Cancel" (click)="$event.stopPropagation(); cancelEditing(i)">Cancel</span>
+            </ng-container>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>

@@ -1,0 +1,33 @@
+<div class="details-page">
+    <div class="card" *ngIf="item">
+      <!-- Card Header -->
+      <div class="card-header">
+        <h1>Details</h1>
+        <span class="item-id">Item ID: {{ item.id }}</span>
+      </div>
+  
+      <!-- Card Body with Description List -->
+      <div class="card-body">
+        <dl>
+          <ng-container *ngFor="let key of objectKeys(item)">
+            <!-- We already show the ID in the header, so we can skip it here -->
+            <ng-container *ngIf="key !== 'id'">
+              <dt>{{ key }}</dt>
+              <dd>{{ item[key] }}</dd>
+            </ng-container>
+          </ng-container>
+        </dl>
+      </div>
+  
+      <!-- Card Footer with a Styled Button -->
+      <div class="card-footer">
+        <a routerLink="/table" class="btn-back">← Back to Table</a>
+      </div>
+    </div>
+  
+    <!-- Fallback message if item is not found -->
+    <div *ngIf="!item">
+      <p>Item not found.</p>
+      <a routerLink="/table" class="btn-back">← Back to Table</a>
+    </div>
+  </div>

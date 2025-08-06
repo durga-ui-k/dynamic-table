@@ -1,0 +1,107 @@
+/* Page container to center the card */
+.details-page {
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    min-height: 100vh;
+    background-color: #f4f7f6;
+    padding: 3rem 1rem;
+    box-sizing: border-box;
+    font-family: sans-serif;
+  }
+  
+  /* The main card container */
+  .card {
+    width: 100%;
+    max-width: 600px;
+    background-color: #ffffff;
+    border-radius: 8px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    overflow: hidden; /* Ensures the header's background doesn't bleed past the rounded corners */
+    animation: fadeIn 0.5s ease-in-out;
+  }
+  
+  /* Card Header Styling */
+  .card-header {
+    background-color: #007bff;
+    color: white;
+    padding: 1.5rem;
+  }
+  
+  .card-header h1 {
+    margin: 0;
+    font-size: 1.8rem;
+    font-weight: 600;
+  }
+  
+  .card-header .item-id {
+    display: block;
+    margin-top: 0.25rem;
+    font-size: 1rem;
+    opacity: 0.8;
+  }
+  
+  /* Card Body Styling */
+  .card-body {
+    padding: 1.5rem;
+  }
+  
+  /* Description List for key-value pairs */
+  .card-body dl {
+    margin: 0;
+  }
+  
+  /* Description Term (The Key) */
+  .card-body dt {
+    font-weight: 600;
+    color: #333;
+    text-transform: capitalize; /* Makes keys like 'firstName' look like 'Firstname' */
+    margin-bottom: 0.5rem;
+  }
+  
+  /* Description Details (The Value) */
+  .card-body dd {
+    margin-left: 0;
+    margin-bottom: 1.5rem; /* Space between entries */
+    padding-left: 1rem;
+    border-left: 3px solid #007bff;
+    color: #555;
+  }
+  
+  /* Card Footer Styling */
+  .card-footer {
+    padding: 1rem 1.5rem;
+    background-color: #f9fafb;
+    text-align: right;
+    border-top: 1px solid #e5e7eb;
+  }
+  
+  /* Back Button Styling */
+  .btn-back {
+    display: inline-block;
+    text-decoration: none;
+    font-weight: 600;
+    color: #007bff;
+    background-color: transparent;
+    padding: 0.6rem 1.2rem;
+    border: 2px solid #007bff;
+    border-radius: 5px;
+    transition: all 0.3s ease;
+  }
+  
+  .btn-back:hover {
+    background-color: #007bff;
+    color: white;
+  }
+  
+  /* Simple fade-in animation for the card */
+  @keyframes fadeIn {
+    from {
+      opacity: 0;
+      transform: translateY(-20px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
